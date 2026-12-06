@@ -1,0 +1,44 @@
+# Koreki für Moodle (`local_koreki`)
+
+Moodle-Plugin, mit dem eine Lehrkraft abgegebene **Testversuche** direkt in ihr eigenes
+[Koreki](https://koreki.org) holt — ohne Export-Datei — und später die bestätigten Punkte je Frage
+zurückschreibt.
+
+> Stand 0.2 (Alpha, privat). Koreki benutzt bisher nur das Lesen; das Zurückschreiben (`local_koreki_grade`)
+> ist im Plugin vorhanden und geprüft, wird aber erst mit Phase 2 angebunden.
+
+## Was das Plugin kann
+
+Webservice **„Koreki“** (Kurzname `local_koreki`, REST):
+
+| Funktion | Zweck | Recht im Test |
+|---|---|---|
+| `local_koreki_list_quizzes` | Tests in meinen Kursen mit Zahl abgeschlossener und noch nicht fertig bewerteter Versuche | `mod/quiz:viewreports` |
+| `local_koreki_get_attempts(cmid)` | Abgeschlossene Versuche: je Frage Fragetext, Fragetyp, automatisch bewertet ja/nein, Höchstpunkte, Antwort, „Informationen für Bewerter/innen“ | `mod/quiz:viewreports` |
+| `local_koreki_grade(attemptid, slot, mark, comment)` | Punkte und Kommentar für eine Frage eintragen — derselbe Weg wie die Seite „Manuelle Bewertung“ | `mod/quiz:grade` |
+| `core_webservice_get_site_info` | Verbindung testen | — |
+
+Alle Funktionen verlangen zusätzlich das Systemrecht `local/koreki:use`.
+
+- **Keine E-Mail, keine Kennungen:** Koreki erhält vom Versuch nur den Namen (zur Anzeige für die Lehrkraft), die
+  Antworten und die Punkte. Zurück ordnet Koreki über Versuchs-ID und Fragenplatz zu.
+- **Nichts wird in Moodle gespeichert** außer der Bewertung selbst. Moodle rechnet danach Summe, Testnote und
+  Bewertungsübersicht neu (nicht „überschrieben“) und protokolliert „Frage manuell bewertet“.
+- **Nie stumm:** Übernimmt Moodle eine Bewertung nicht, meldet `grade` einen Fehler.
+- Ein leerer Kommentar lässt den bisherigen Kommentar stehen.
+
+## Einrichtung (Schul-IT)
+
+1. Ordner nach `local/koreki` kopieren (Moodle 5: `public/local/koreki`), Upgrade ausführen.
+   Ab Moodle 4.5.
+2. *Website-Administration › Plugins › Lokale Plugins › Koreki* zeigt, ob Webservices, REST und der Dienst aktiv
+   sind. Das Plugin legt die Systemrolle **„Koreki“** an.
+3. Lehrkräften die Systemrolle „Koreki“ zuweisen (Link auf der Statusseite).
+4. Die Lehrkraft erzeugt ihren Schlüssel selbst unter *Profil › Einstellungen › Sicherheitsschlüssel* (Dienst
+   „Koreki“) und trägt ihn mit der Moodle-Adresse in Koreki ein.
+
+Welche Tests eine Lehrkraft lesen und bewerten darf, entscheidet weiterhin ihre Rolle im Kurs.
+
+## Lizenz
+
+GNU GPL v3 oder neuer, siehe [LICENSE](LICENSE).
