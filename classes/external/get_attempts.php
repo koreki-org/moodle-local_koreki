@@ -123,6 +123,8 @@ class get_attempts extends external_api {
             'state' => (string) $qa->get_state(),
             'response' => $response,
             'attachments' => $qtype === 'essay' ? count($qa->get_last_qt_files('attachments', $context->id)) : 0,
+            // Images vanish in html_to_text; Koreki tells the teacher it cannot see them.
+            'images' => preg_match_all('/<img\b/i', $question->questiontext . $graderinfo),
         ];
     }
 
@@ -154,6 +156,7 @@ class get_attempts extends external_api {
                     'state' => new external_value(PARAM_ALPHANUMEXT, 'Question state'),
                     'response' => new external_value(PARAM_RAW, 'Response (plain text, or summary for other types)'),
                     'attachments' => new external_value(PARAM_INT, 'Number of attached files'),
+                    'images' => new external_value(PARAM_INT, 'Number of images in question text and grader information'),
                 ])),
             ])),
         ]);

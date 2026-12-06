@@ -4,7 +4,7 @@ Moodle-Plugin, mit dem eine Lehrkraft abgegebene **Testversuche** direkt in ihr 
 [Koreki](https://koreki.org) holt — ohne Export-Datei — und später die bestätigten Punkte je Frage
 zurückschreibt.
 
-> Stand 0.2 (Alpha, privat). Koreki benutzt bisher nur das Lesen; das Zurückschreiben (`local_koreki_grade`)
+> Stand 0.3 (Alpha, privat). Koreki benutzt bisher nur das Lesen; das Zurückschreiben (`local_koreki_grade`)
 > ist im Plugin vorhanden und geprüft, wird aber erst mit Phase 2 angebunden.
 
 ## Was das Plugin kann
