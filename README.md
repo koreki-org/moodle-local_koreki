@@ -4,8 +4,9 @@ Moodle-Plugin, mit dem eine Lehrkraft abgegebene **Testversuche** direkt in ihr 
 [Koreki](https://koreki.org) holt — ohne Export-Datei — und später die bestätigten Punkte je Frage
 zurückschreibt.
 
-> Stand 0.3 (Alpha, privat). Koreki benutzt bisher nur das Lesen; das Zurückschreiben (`local_koreki_grade`)
-> ist im Plugin vorhanden und geprüft, wird aber erst mit Phase 2 angebunden.
+> Stand 0.4 (Alpha, privat). Koreki liest Versuche und trägt geprüfte Bewertungen über `local_koreki_grade` ein.
+> Seit 0.4 liefert `get_attempts` Antworten des Fragetyps „Freehand drawing“ (`qtype_drawing`, ETH) als SVG im Feld
+> `drawing` und erkennt von Hand bewertete Fragen auch am Verhalten (`manualgraded`), nicht nur am Fragetyp.
 
 ## Was das Plugin kann
 

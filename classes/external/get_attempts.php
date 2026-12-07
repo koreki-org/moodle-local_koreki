@@ -101,10 +101,15 @@ class get_attempts extends external_api {
     private static function slot_data(\question_attempt $qa, int $slot, \context_module $context): array {
         $question = $qa->get_question();
         $qtype = $question->get_type_name();
+        $drawing = '';
         if ($qtype === 'essay') {
             $answer = (string) $qa->get_last_qt_var('answer', '');
             $format = (int) $qa->get_last_qt_var('answerformat', FORMAT_HTML);
             $response = in_array($format, [FORMAT_PLAIN, FORMAT_MARKDOWN]) ? $answer : html_to_text($answer, 0, false);
+        } else if ($qtype === 'drawing') {
+            // Freehand drawing (ETH): the answer is the SVG itself; its summary only says "no summary".
+            $drawing = (string) $qa->get_last_qt_var('answer', '');
+            $response = '';
         } else {
             $response = (string) $qa->get_response_summary();
         }
@@ -114,7 +119,8 @@ class get_attempts extends external_api {
             'slot' => $slot,
             'questionid' => (int) $qa->get_question_id(),
             'qtype' => $qtype,
-            'autograded' => !$question->qtype->is_manual_graded(),
+            // Ask the behaviour too: Freehand drawing is graded by hand without saying so in its type.
+            'autograded' => !$question->qtype->is_manual_graded() && $qa->get_behaviour_name() !== 'manualgraded',
             'name' => $question->name,
             'questiontext' => html_to_text($question->questiontext, 0, false),
             'graderinfo' => html_to_text($graderinfo, 0, false),
@@ -125,6 +131,7 @@ class get_attempts extends external_api {
             'attachments' => $qtype === 'essay' ? count($qa->get_last_qt_files('attachments', $context->id)) : 0,
             // Images vanish in html_to_text; Koreki tells the teacher it cannot see them.
             'images' => preg_match_all('/<img\b/i', $question->questiontext . $graderinfo),
+            'drawing' => $drawing,
         ];
     }
 
@@ -157,6 +164,7 @@ class get_attempts extends external_api {
                     'response' => new external_value(PARAM_RAW, 'Response (plain text, or summary for other types)'),
                     'attachments' => new external_value(PARAM_INT, 'Number of attached files'),
                     'images' => new external_value(PARAM_INT, 'Number of images in question text and grader information'),
+                    'drawing' => new external_value(PARAM_RAW, 'SVG of a freehand drawing answer, empty for other types'),
                 ])),
             ])),
         ]);
