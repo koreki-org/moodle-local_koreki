@@ -4,10 +4,12 @@ Moodle-Plugin, mit dem eine Lehrkraft abgegebene **Testversuche** direkt in ihr 
 [Koreki](https://koreki.org) holt — ohne Export-Datei — und später die bestätigten Punkte je Frage
 zurückschreibt.
 
-> Stand 0.4 (Alpha). Koreki liest Versuche und trägt die von der Lehrkraft bestätigten Bewertungen über
+> Stand 0.5 (Alpha). Koreki liest Versuche und trägt die von der Lehrkraft bestätigten Bewertungen über
 > `local_koreki_grade` ein. Anleitung für Lehrkräfte und Schul-IT: [hilfe.koreki.org](https://hilfe.koreki.org/korrigieren/moodle).
 > Seit 0.4 liefert `get_attempts` Antworten des Fragetyps „Freehand drawing“ (`qtype_drawing`, ETH) als SVG im Feld
 > `drawing` und erkennt von Hand bewertete Fragen auch am Verhalten (`manualgraded`), nicht nur am Fragetyp.
+> Seit 0.5 bleiben Hoch- und Tiefstellung (`<sup>`, `<sub>`) in Antwort, Fragetext und Bewerter-Info erhalten: als
+> kleine TeX-Formel wie aus dem Formeleditor, etwa `10\(^{2}\)` oder `R\(_{ges}\)`. Bis 0.4 kam `10²` als „102“ an.
 
 ## Was das Plugin kann
 

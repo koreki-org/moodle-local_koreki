@@ -33,6 +33,30 @@ class helper {
     const ROLE_CAPABILITIES = ['local/koreki:use', 'webservice/rest:use', 'moodle/webservice:createtoken'];
 
     /**
+     * HTML as plain text, keeping superscript and subscript (since 0.5).
+     *
+     * html_to_text() drops <sup> and <sub>, so "10<sup>2</sup>" would arrive as "102". Each one becomes a
+     * small TeX formula instead, in the delimiters the Moodle equation editor uses: "10\(^{2}\)",
+     * "R\(_{ges}\)". Tags inside are dropped, TeX special characters in the content are escaped, and an
+     * empty tag disappears.
+     *
+     * @param string $html HTML from the editor
+     * @return string plain text
+     */
+    public static function html_to_plain(string $html): string {
+        $html = preg_replace_callback('~<(sup|sub)\b[^>]*>(.*?)</\1\s*>~is', function (array $m): string {
+            $text = trim(html_entity_decode(strip_tags($m[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            if ($text === '') {
+                return '';
+            }
+            $escaped = strtr($text, ['\\' => '\\backslash{}', '{' => '\\{', '}' => '\\}', '$' => '\\$', '%' => '\\%',
+                '#' => '\\#', '&' => '\\&', '_' => '\\_', '^' => '\\^{}', '~' => '\\~{}']);
+            return '\\(' . (strtolower($m[1]) === 'sup' ? '^' : '_') . '{' . s($escaped) . '}\\)';
+        }, $html);
+        return html_to_text($html, 0, false);
+    }
+
+    /**
      * Creates the system role "Koreki" if it is missing and gives it its capabilities.
      */
     public static function ensure_role(): void {

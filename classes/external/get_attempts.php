@@ -105,7 +105,7 @@ class get_attempts extends external_api {
         if ($qtype === 'essay') {
             $answer = (string) $qa->get_last_qt_var('answer', '');
             $format = (int) $qa->get_last_qt_var('answerformat', FORMAT_HTML);
-            $response = in_array($format, [FORMAT_PLAIN, FORMAT_MARKDOWN]) ? $answer : html_to_text($answer, 0, false);
+            $response = in_array($format, [FORMAT_PLAIN, FORMAT_MARKDOWN]) ? $answer : helper::html_to_plain($answer);
         } else if ($qtype === 'drawing') {
             // Freehand drawing (ETH): the answer is the SVG itself; its summary only says "no summary".
             $drawing = (string) $qa->get_last_qt_var('answer', '');
@@ -122,8 +122,8 @@ class get_attempts extends external_api {
             // Ask the behaviour too: Freehand drawing is graded by hand without saying so in its type.
             'autograded' => !$question->qtype->is_manual_graded() && $qa->get_behaviour_name() !== 'manualgraded',
             'name' => $question->name,
-            'questiontext' => html_to_text($question->questiontext, 0, false),
-            'graderinfo' => html_to_text($graderinfo, 0, false),
+            'questiontext' => helper::html_to_plain($question->questiontext),
+            'graderinfo' => helper::html_to_plain($graderinfo),
             'maxmark' => (float) $qa->get_max_mark(),
             'mark' => $mark === null ? null : round((float) $mark, 5),
             'state' => (string) $qa->get_state(),
