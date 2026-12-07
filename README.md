@@ -4,7 +4,8 @@ Moodle-Plugin, mit dem eine Lehrkraft abgegebene **Testversuche** direkt in ihr 
 [Koreki](https://koreki.org) holt — ohne Export-Datei — und später die bestätigten Punkte je Frage
 zurückschreibt.
 
-> Stand 0.4 (Alpha, privat). Koreki liest Versuche und trägt geprüfte Bewertungen über `local_koreki_grade` ein.
+> Stand 0.4 (Alpha). Koreki liest Versuche und trägt die von der Lehrkraft bestätigten Bewertungen über
+> `local_koreki_grade` ein. Anleitung für Lehrkräfte und Schul-IT: [hilfe.koreki.org](https://hilfe.koreki.org/korrigieren/moodle).
 > Seit 0.4 liefert `get_attempts` Antworten des Fragetyps „Freehand drawing“ (`qtype_drawing`, ETH) als SVG im Feld
 > `drawing` und erkennt von Hand bewertete Fragen auch am Verhalten (`manualgraded`), nicht nur am Fragetyp.
 
@@ -30,8 +31,10 @@ Alle Funktionen verlangen zusätzlich das Systemrecht `local/koreki:use`.
 
 ## Einrichtung (Schul-IT)
 
-1. Ordner nach `local/koreki` kopieren (Moodle 5: `public/local/koreki`), Upgrade ausführen.
-   Ab Moodle 4.5.
+1. Dieses Repository in den Ordner `local/koreki` legen (Moodle 5: `public/local/koreki`), etwa mit
+   `git clone https://github.com/koreki-org/moodle-local_koreki.git local/koreki`, und das Upgrade ausführen.
+   Ab Moodle 4.5. Wer über *Plugins › Plugin installieren* ein ZIP hochlädt: Der Ordner im ZIP muss `koreki` heißen
+   (das ZIP von GitHub enthält `moodle-local_koreki-main` und muss umbenannt werden).
 2. *Website-Administration › Plugins › Lokale Plugins › Koreki* zeigt, ob Webservices, REST und der Dienst aktiv
    sind. Das Plugin legt die Systemrolle **„Koreki“** an.
 3. Lehrkräften die Systemrolle „Koreki“ zuweisen (Link auf der Statusseite).
